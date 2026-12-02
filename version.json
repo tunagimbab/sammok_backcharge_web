@@ -1,10 +1,10 @@
 {
-  "latest": "1.8.1",
+  "latest": "1.8.2",
   "min": "1.8.0",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.1/samok-1.8.1.apk",
-  "sha256": "75bffe1a2314fb985421901b78522c011145dd8988783d69a53209182acfc04f",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.2/samok-1.8.2.apk",
+  "sha256": "cebbbf5091faa5858be13209e63295a958d843c64b0b65a5efd701aba62674c2",
   "notes": [
-    "STAGE를 고른 뒤 공종(CG CODE)이 빈칸으로 남던 문제를 고쳤습니다.",
-    "다른 앱에 다녀오거나 뒤로 가기 후에도 공종이 STAGE에 맞게 자동 입력됩니다."
+    "앱 아이콘이 새 디자인으로 바뀌었습니다.",
+    "PROJ. 목록에 2376, 2379, 2594, 5516이 추가되고 번호 순으로 정렬됩니다."
   ]
 }
