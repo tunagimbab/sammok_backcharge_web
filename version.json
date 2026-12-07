@@ -1,10 +1,9 @@
 {
-  "latest": "1.8.2",
+  "latest": "1.8.3",
   "min": "1.8.0",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.2/samok-1.8.2.apk",
-  "sha256": "cebbbf5091faa5858be13209e63295a958d843c64b0b65a5efd701aba62674c2",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.3/samok-1.8.3.apk",
+  "sha256": "950b6a1bb791380dae48fbdfc8a0a7af1688a9ddb4f40643575baf5f48bf171a",
   "notes": [
-    "앱 아이콘이 새 디자인으로 바뀌었습니다.",
-    "PROJ. 목록에 2376, 2379, 2594, 5516이 추가되고 번호 순으로 정렬됩니다."
+    "앱 아이콘이 다른 삼목 앱(안목)처럼 꽉 찬 모양으로 바뀌었습니다."
   ]
 }
