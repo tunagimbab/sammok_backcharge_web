@@ -1,9 +1,10 @@
 {
-  "latest": "1.8.3",
+  "latest": "1.8.4",
   "min": "1.8.0",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.3/samok-1.8.3.apk",
-  "sha256": "950b6a1bb791380dae48fbdfc8a0a7af1688a9ddb4f40643575baf5f48bf171a",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.4/samok-1.8.4.apk",
+  "sha256": "3efd8264a2c3902960f3315a8f3920ae50abfa5ee28d80f7d63ef16fceda5665",
   "notes": [
-    "앱 아이콘이 다른 삼목 앱(안목)처럼 꽉 찬 모양으로 바뀌었습니다."
+    "작업명이 [블럭] BLK [작업명] 두 칸으로 나뉘었습니다. 블럭은 꼭 입력해야 합니다.",
+    "헤더 정보를 모두 입력해야 PPT가 만들어지고, 빠진 항목은 목록과 빨간 테두리로 알려 줍니다."
   ]
 }
