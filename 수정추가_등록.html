@@ -103,6 +103,20 @@
   .field { margin-bottom: 14px; }
   .field:last-child { margin-bottom: 0; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* v1.8.4: 작업명 = [블럭] BLK [작업명] */
+  .title-row { display: flex; align-items: center; gap: 6px; }
+  .title-row #h_blk { width: 76px; flex: none; text-align: center; text-transform: uppercase; }
+  .title-row .blk-tag { flex: none; font-weight: 800; font-size: 14px; color: #1B5CB8; letter-spacing: .5px; }
+  .title-row #h_title { flex: 1; min-width: 0; }
+  /* v1.8.4: 빠진 헤더 항목 표시 */
+  .missing { border-color: #E5484D !important; box-shadow: 0 0 0 2px rgba(229,72,77,.18) !important; }
+  #missingDlg { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; z-index: 130; padding: 20px; }
+  #missingDlg.show { display: flex; }
+  #missingDlg .box { background: #fff; border-radius: 14px; padding: 20px 18px 16px; width: 100%; max-width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+  #missingDlg h3 { margin: 0 0 6px; font-size: 17px; color: #111827; }
+  #missingDlg p { margin: 0 0 10px; font-size: 13px; color: #6B7280; }
+  #missingDlg ul { margin: 0 0 14px; padding-left: 20px; font-size: 15px; color: #B42318; line-height: 1.7; font-weight: 600; }
+  #missingDlg button { width: 100%; padding: 12px; border: none; border-radius: 10px; background: #1B5CB8; color: #fff; font-size: 15px; font-weight: 700; }
   input[type="text"], input[type="date"], textarea, input[type="number"], select {
     width: 100%; border: 1px solid var(--line); border-radius: 7px;
     padding: 10px 11px; font-size: 15px; font-family: var(--font-mono);
@@ -440,8 +454,12 @@
     </div>
 
     <div class="field">
-      <label for="h_title">작업명 <span style="font-weight:400;color:#9AA3B2;font-size:12px;">(프로젝트 번호는 입력하지 마세요)</span></label>
-      <input type="text" id="h_title" autocomplete="off" placeholder="작업명 입력 (프로젝트 번호는 쓰지 마세요)" />
+      <label for="h_blk">작업명 <span style="font-weight:400;color:#9AA3B2;font-size:12px;">(블럭 필수 · 프로젝트 번호는 쓰지 마세요)</span></label>
+      <div class="title-row">
+        <input type="text" id="h_blk" autocomplete="off" maxlength="6" autocapitalize="characters" placeholder="블럭" />
+        <span class="blk-tag">BLK</span>
+        <input type="text" id="h_title" autocomplete="off" placeholder="작업명 입력" />
+      </div>
     </div>
 
     <div class="field-row">
@@ -523,6 +541,14 @@
   <div id="actionSecondary" style="text-align:center; margin-top:6px;"></div>
 </div>
 
+<div id="missingDlg" role="dialog" aria-modal="true" aria-labelledby="missingTitle">
+  <div class="box">
+    <h3 id="missingTitle">헤더 정보를 모두 입력해 주세요</h3>
+    <p>아래 항목이 비어 있어 PPT를 만들 수 없습니다. 빨간 테두리 칸을 채워 주세요.</p>
+    <ul id="missingList"></ul>
+    <button type="button" id="missingOk">확인</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <!-- 내 PPT 목록(이력) 화면: 이 폰에서 만든 PPT와 전송 상태를 보여줌 -->
@@ -1252,6 +1278,40 @@ async function buildPptx(header, workContentText, mh, photoList) {
 }
 
 // ---- 생성 버튼 ----
+// v1.8.4: 헤더 필수 항목 검사 — 빠진 항목을 목록으로 보여 주고 해당 칸을 빨간 테두리로 표시
+const REQUIRED_HEADER = [
+  { label: "PROJ.", el: () => document.getElementById("h_proj").value === CUSTOM_VALUE ? document.getElementById("h_proj_custom") : document.getElementById("h_proj"), ok: (h) => !!h.proj },
+  { label: "발생일자", el: () => document.getElementById("h_date"), ok: (h) => !!h.date },
+  { label: "STAGE", el: () => document.getElementById("h_stage"), ok: (h) => !!h.stage },
+  { label: "작업기간 시작일", el: () => periodStartEl, ok: () => !!periodStartEl.value },
+  { label: "작업기간 종료일", el: () => periodEndEl, ok: () => !!periodEndEl.value },
+  { label: "블럭 (BLK 앞 칸)", el: () => document.getElementById("h_blk"), ok: (h) => !!h.blk },
+  { label: "작업명 (BLK 뒤 칸)", el: () => document.getElementById("h_title"), ok: (h) => !!h.name },
+  { label: "원인조직", el: () => document.getElementById("h_causeorg"), ok: (h) => !!h.causeOrg },
+];
+function checkHeaderRequired(h) {
+  document.querySelectorAll(".missing").forEach((e) => e.classList.remove("missing"));
+  const miss = REQUIRED_HEADER.filter((r) => !r.ok(h));
+  if (!miss.length) return true;
+  miss.forEach((r) => r.el().classList.add("missing"));
+  document.getElementById("missingList").innerHTML = miss.map((r) => `<li>${r.label}</li>`).join("");
+  document.getElementById("missingDlg").classList.add("show");
+  return false;
+}
+document.getElementById("missingOk").addEventListener("click", () => {
+  document.getElementById("missingDlg").classList.remove("show");
+  const first = document.querySelector(".missing");
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+// 칸을 채우면 빨간 테두리를 바로 지운다
+["h_proj", "h_proj_custom", "h_date", "h_stage", "h_period_start", "h_period_end", "h_blk", "h_title", "h_causeorg"].forEach((id) => {
+  const el = document.getElementById(id);
+  const clear = () => { if (el.value.trim()) el.classList.remove("missing"); };
+  el.addEventListener("input", clear); el.addEventListener("change", clear);
+});
+// 프로젝트 직접입력 칸 ↔ 드롭다운 어느 쪽을 채워도 PROJ. 표시를 지운다
+document.getElementById("h_proj").addEventListener("change", () => document.getElementById("h_proj_custom").classList.remove("missing"));
+
 async function handleGenerate() {
   const admin = getSavedAdmin();
   if (!admin) {
@@ -1265,7 +1325,8 @@ async function handleGenerate() {
     date: formatDateDot(document.getElementById("h_date").value),
     period: getPeriodText(),
     stage: getDropdownValue("stage"),
-    title: getDropdownValue("title"),
+    blk: document.getElementById("h_blk").value.trim().toUpperCase(),
+    name: stripProjectNumbers(document.getElementById("h_title").value.trim()),
     gongjong: STAGE_TO_GONGJONG[getDropdownValue("stage")] || document.getElementById("h_gongjong").value.trim(),
     causeOrg: getDropdownValue("causeorg"),
     dept: document.getElementById("h_dept").value.trim(),
@@ -1273,22 +1334,11 @@ async function handleGenerate() {
   };
   const rawWorkContent = document.getElementById("workContent").value.trim();
 
-  if (!header.proj) {
-    showToast("'PROJ.'(프로젝트)를 선택해주세요. 파일명에 사용됩니다.", "error");
-    return;
-  }
-  if (!header.stage) {
-    showToast("'STAGE'를 선택해주세요. (공종이 자동으로 입력됩니다)", "error");
-    return;
-  }
+  // v1.8.4: 헤더 정보는 모두 필수. 빠진 항목을 한 번에 알려 준다.
+  if (!checkHeaderRequired(header)) return;
+  header.title = `${header.blk} BLK ${header.name}`;
   if (!periodIsValid()) {
     showToast("작업기간 종료일이 시작일보다 빠릅니다. 다시 선택해주세요.", "error");
-    return;
-  }
-  // 작업명에 프로젝트 번호를 잘못 적은 경우 자동 제거 (프로젝트는 PROJ. 칸에서만 입력)
-  header.title = stripProjectNumbers(header.title);
-  if (!header.title) {
-    showToast("'작업명' 항목은 필수입니다. (프로젝트 번호는 작업명에 넣지 않습니다)", "error");
     return;
   }
 
@@ -1399,7 +1449,7 @@ async function shareFileNative(blob, fileName, subject, body, mailTo) {
 const ICON_FOLDER = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:5px"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 const ICON_EDIT = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:5px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 const ICON_PLUS = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-4px;margin-right:5px"><path d="M12 5v14M5 12h14"/></svg>';
-const APP_VERSION = "1.8.3";
+const APP_VERSION = "1.8.4";
 document.getElementById("appVersion").textContent = `삼목수추 v${APP_VERSION}`;
 
 /* ────────────────────────────────────────────────
@@ -1951,7 +2001,16 @@ async function loadRecordForEdit(rec) {
   document.getElementById("h_date").value = iso(h.date);
   const [ps, pe] = String(h.period || "").split("~");
   periodStartEl.value = iso(ps); periodEndEl.value = iso(pe); periodIsValid();
-  document.getElementById("h_title").value = h.title || "";
+  {
+    // v1.8.4: 블럭/작업명 분리. 예전 기록은 "블럭 BLK 작업명" 형식이면 나눠서, 아니면 작업명 칸에만 넣는다.
+    let blk = h.blk, name = h.name;
+    if (blk == null || name == null) {
+      const m = String(h.title || "").match(/^\s*(\S{1,6})\s*BLK\s+(.+)$/i);
+      if (m) { blk = m[1]; name = m[2]; } else { blk = ""; name = h.title || ""; }
+    }
+    document.getElementById("h_blk").value = blk || "";
+    document.getElementById("h_title").value = name || "";
+  }
   setSel("h_causeorg", h.causeOrg);
   document.getElementById("workContent").value = rec.workContent || "";
   mhPeopleEl.value = rec.manpower ? rec.manpower : ""; mhHoursEl.value = rec.hours ? rec.hours : ""; updateManhour();
@@ -2060,6 +2119,8 @@ function resetForm() {
   document.getElementById("galleryInput").value = "";
   document.getElementById("workContent").value = "";
   document.getElementById("h_title").value = "";
+  document.getElementById("h_blk").value = "";
+  document.querySelectorAll(".missing").forEach((e) => e.classList.remove("missing"));
   document.getElementById("h_causeorg").value = "";
   periodStartEl.value = ""; periodEndEl.value = ""; periodEndEl.min = "";
   {
@@ -2073,7 +2134,7 @@ function resetForm() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function hasAnyInput() {
-  return photos.length > 0 || ["workContent", "h_title", "h_causeorg", "h_proj", "h_stage", "h_date", "h_period_start", "h_period_end", "mh_people", "mh_hours"]
+  return photos.length > 0 || ["workContent", "h_blk", "h_title", "h_causeorg", "h_proj", "h_stage", "h_date", "h_period_start", "h_period_end", "mh_people", "mh_hours"]
     .some((id) => document.getElementById(id).value.trim() !== "");
 }
 document.getElementById("clearInputBtn").addEventListener("click", () => {
