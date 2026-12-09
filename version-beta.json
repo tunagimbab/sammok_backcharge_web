@@ -1,9 +1,10 @@
 {
-  "latest": "2.0.0-beta.5",
+  "latest": "2.0.0-beta.6",
   "min": "2.0.0-beta.5",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.0.0-beta.5.apk",
-  "sha256": "58e99f56e43fa7e94b9431d8a470147f01a4a929f32b68a5d5afc6bc92e51f85",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.0.0-beta.6.apk",
+  "sha256": "309f77e55bd364831e4118b68eb0a1634ffb93a2f4d8c4aaf83c6ab19c598554",
   "notes": [
-    "베타 앱도 기존 앱처럼 새 버전을 자동으로 확인하고 「지금 업데이트」로 설치할 수 있습니다."
+    "반장 첫 화면에 반려된 건이 바로 보이고, 눌러서 고쳐 다시 제출할 수 있습니다.",
+    "「내 제출 목록」 버튼에 반려 건수가 표시됩니다."
   ]
 }
