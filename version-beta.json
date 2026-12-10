@@ -1,9 +1,11 @@
 {
-  "latest": "2.0.0-beta.8",
+  "latest": "2.0.0-beta.9",
   "min": "2.0.0-beta.5",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.0.0-beta.8.apk",
-  "sha256": "63d123908f20100ad5c0f5562bb80013d56af437783aa183ca03814cdaa1c88e",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.0.0-beta.9.apk",
+  "sha256": "9144c97bf4ca15298023cc91bdac67285f21058c2ecdbed2d191084305d86ed7",
   "notes": [
-    "PC 웹앱에서 서버로 제출할 때 보안 경고를 보여 줍니다. (폰 앱은 바뀐 점 없음)"
+    "「서버로 제출」 버튼 이름이 「제출」로 바뀌었습니다.",
+    "회원가입 때 회사 메일에 사번이 자동으로 들어갑니다.",
+    "회원 관리 목록이 권한·이름순으로 정렬됩니다."
   ]
 }
