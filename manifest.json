@@ -1,6 +1,6 @@
 {
-  "name": "수정/추가(BackCharge) 등록",
-  "short_name": "삼목수추",
+  "name": "수목 (수정추가 삼목)",
+  "short_name": "수목",
   "description": "현장 사진과 작업 내용을 입력해 등록용 PPT를 생성합니다",
   "start_url": "./수정추가_등록.html",
   "scope": "./",
