@@ -1,10 +1,9 @@
 {
-  "latest": "1.8.5",
+  "latest": "1.8.6",
   "min": "1.8.0",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.5/samok-1.8.5.apk",
-  "sha256": "da71334103bebcc0b83a7c5471e3a06bea15dadec13c5cba7a7ce8e5df513865",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.6/samok-1.8.6.apk",
+  "sha256": "6beffe0ee48081204fddf86be366947b652dc4c751318c2c2c24130c6003be71",
   "notes": [
-    "앱을 열 때마다 서버에서 계정을 확인한 뒤 사용할 수 있습니다. (인터넷 연결 필요)",
-    "탈퇴하거나 사용 중지된 계정은 바로 로그아웃됩니다."
+    "앱 이름이 「수목」(수정추가 삼목)으로 바뀌었습니다. 기능은 그대로입니다."
   ]
 }
