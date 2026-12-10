@@ -1,11 +1,9 @@
 {
-  "latest": "2.0.0-beta.9",
+  "latest": "2.0.0-beta.10",
   "min": "2.0.0-beta.5",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.0.0-beta.9.apk",
-  "sha256": "9144c97bf4ca15298023cc91bdac67285f21058c2ecdbed2d191084305d86ed7",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.0.0-beta.10.apk",
+  "sha256": "f5d0add31135df8b2acfd0bf4611150fcb3513525cdfb3c7c7fdb800c9a96686",
   "notes": [
-    "「서버로 제출」 버튼 이름이 「제출」로 바뀌었습니다.",
-    "회원가입 때 회사 메일에 사번이 자동으로 들어갑니다.",
-    "회원 관리 목록이 권한·이름순으로 정렬됩니다."
+    "아이폰에서 웹앱을 홈 화면에 추가해 쓸 수 있도록 고쳤습니다. (안드로이드 앱은 바뀐 점 거의 없음)"
   ]
 }
