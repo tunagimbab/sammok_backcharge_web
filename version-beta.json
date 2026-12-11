@@ -1,11 +1,11 @@
 {
-  "latest": "2.0.0-beta.11",
+  "latest": "2.1.0",
   "min": "2.0.0-beta.5",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.0.0-beta.11.apk",
-  "sha256": "c86bb3d497d80477ba7b6444c51183bb339f049020efbf7432ca426cf6527518",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.1.0.apk",
+  "sha256": "79b3b72601cd2cfb161b5d1a984834e124f6b30ff9f93ffac3b8f09101d8d3cf",
   "notes": [
-    "앱 이름이 「수목 V2」로 바뀌었습니다.",
-    "로그인 화면을 간단하게 정리했습니다.",
-    "알림 허용 후 안내 카드가 닫히지 않던 문제를 고쳤습니다."
+    "버전이 수목 v2.1.0으로 바뀌었습니다.",
+    "전체 조회가 작성자별로 묶여 보입니다. 작성자를 누르면 최근 건부터 보입니다.",
+    "운영 담당자는 「데이터 관리」에서 시험 데이터를 지울 수 있습니다."
   ]
 }
