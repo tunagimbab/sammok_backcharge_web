@@ -1,9 +1,9 @@
 {
-  "latest": "1.8.6",
+  "latest": "1.8.7",
   "min": "1.8.0",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.6/samok-1.8.6.apk",
-  "sha256": "6beffe0ee48081204fddf86be366947b652dc4c751318c2c2c24130c6003be71",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v1.8.7/samok-1.8.7.apk",
+  "sha256": "992023831efd5eacc7a6d5b57abc2d9ff696ada8b32e56e7c1fad8b559d429fc",
   "notes": [
-    "앱 이름이 「수목」(수정추가 삼목)으로 바뀌었습니다. 기능은 그대로입니다."
+    "작업명을 입력하면 작업 내용 첫 줄에 자동으로 들어갑니다."
   ]
 }
