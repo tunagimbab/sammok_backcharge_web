@@ -1,9 +1,9 @@
 {
-  "latest": "2.1.1",
+  "latest": "2.1.2",
   "min": "2.0.0-beta.5",
-  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.1.1.apk",
-  "sha256": "9fb3c96a576cb05da444b553a996f34df3663ac2418450823bd6319b75b3f274",
+  "apk": "https://github.com/tunagimbab/sammok_backcharge_web/releases/download/v2-beta/samok-beta-2.1.2.apk",
+  "sha256": "ff43f4b7776f79540eebef0db150f2d2f0033ce33b89a649f83c8e3c581d2099",
   "notes": [
-    "작업명을 입력하면 작업 내용 첫 줄에 자동으로 들어갑니다."
+    "작업 내용 첫 줄에 「E12 BLK 작업명」처럼 블럭도 함께 들어갑니다."
   ]
 }
